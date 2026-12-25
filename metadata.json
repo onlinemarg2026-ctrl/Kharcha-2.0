@@ -1,0 +1,6 @@
+{
+  "name": "Daily Kharcha",
+  "description": "Smart personal finance, daily expense, bill reminder, EMI, and digital udhaar khata manager designed for Indian users.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

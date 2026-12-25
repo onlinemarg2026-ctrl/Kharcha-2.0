@@ -1,0 +1,254 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile, preferences, budgets, and consent settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "monthlyBudget": { "type": "number" },
+        "dailyLimit": { "type": "number" },
+        "weeklyLimit": { "type": "number" },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "analyticsConsent": { "type": "boolean" },
+        "emailAlerts": { "type": "boolean" },
+        "billReminders": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "language", "theme", "monthlyBudget", "plan", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Daily expense, income, or transfer entry belonging to a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 10 },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer", "Debit Card", "Credit Card", "Wallet", "Other"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "upiRef": { "type": "string", "maxLength": 80 },
+        "tags": { "type": "array" },
+        "isRecurring": { "type": "boolean" },
+        "recurringFrequency": { "type": "string", "enum": ["none", "daily", "weekly", "monthly", "yearly"] },
+        "splitCount": { "type": "number" },
+        "hasReceipt": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "type", "amount", "category", "date", "paymentMethod", "title", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Category Budget",
+      "description": "Category-wise monthly budget allocation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 60 },
+        "limit": { "type": "number" },
+        "period": { "type": "string", "enum": ["monthly", "weekly", "custom"] },
+        "autoReset": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "limit", "period", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill Reminder",
+      "description": "Recurring or one-time utility/subscription bill reminder",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "frequency": { "type": "string", "enum": ["once", "monthly", "quarterly", "yearly"] },
+        "status": { "type": "string", "enum": ["unpaid", "paid"] },
+        "reminderDays": { "type": "array" },
+        "paidDate": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "amount", "dueDate", "frequency", "status", "createdAt", "updatedAt"]
+    },
+    "Loan": {
+      "title": "Loan or EMI",
+      "description": "Loan principal, interest, duration, and EMI tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "loanType": { "type": "string", "enum": ["Personal Loan", "Home Loan", "Car Loan", "Bike Loan", "Education Loan", "Other"] },
+        "principal": { "type": "number" },
+        "annualRate": { "type": "number" },
+        "tenureMonths": { "type": "number" },
+        "paidInstallments": { "type": "number" },
+        "dueDay": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "lender": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "loanType", "principal", "annualRate", "tenureMonths", "paidInstallments", "dueDay", "createdAt", "updatedAt"]
+    },
+    "UdhaarEntry": {
+      "title": "Udhaar Entry",
+      "description": "Digital khata entry for money given or taken",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "personName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "direction": { "type": "string", "enum": ["given", "taken"] },
+        "amount": { "type": "number" },
+        "settledAmount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["pending", "partial", "settled"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "personName", "direction", "amount", "settledAmount", "date", "status", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "Savings Goal",
+      "description": "Financial goal target and saved progress",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 50 },
+        "targetAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "targetDate": { "type": "string", "maxLength": 20 },
+        "color": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "category", "targetAmount", "savedAmount", "targetDate", "createdAt", "updatedAt"]
+    },
+    "CustomCategory": {
+      "title": "Custom Category",
+      "description": "User-defined income or expense category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "color": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "type", "color", "createdAt"]
+    },
+    "FamilyGroup": {
+      "title": "Family Group",
+      "description": "Shared household group with budget and invite code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "inviteCode": { "type": "string", "maxLength": 20 },
+        "monthlyBudget": { "type": "number" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "inviteCode", "monthlyBudget", "memberUids", "createdAt", "updatedAt"]
+    },
+    "FamilyExpense": {
+      "title": "Family Expense",
+      "description": "Shared household expense inside a family group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paidByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paidByName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "paidByUid", "paidByName", "title", "category", "amount", "date", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "System-wide app announcement managed by admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "message", "active", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "User feedback or support ticket (no private transactions attached)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["support", "bug", "feedback", "billing"] },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subject", "message", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable admin action audit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 100 },
+        "target": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user profile and preferences" },
+    "/users/{userId}/transactions/{transactionId}": { "schema": "Transaction", "description": "User's private transactions" },
+    "/users/{userId}/budgets/{budgetId}": { "schema": "Budget", "description": "User's category budgets" },
+    "/users/{userId}/bills/{billId}": { "schema": "Bill", "description": "User's bill reminders" },
+    "/users/{userId}/loans/{loanId}": { "schema": "Loan", "description": "User's loan and EMI records" },
+    "/users/{userId}/udhaar/{entryId}": { "schema": "UdhaarEntry", "description": "User's digital udhaar khata" },
+    "/users/{userId}/goals/{goalId}": { "schema": "SavingsGoal", "description": "User's savings goals" },
+    "/users/{userId}/categories/{categoryId}": { "schema": "CustomCategory", "description": "User's custom categories" },
+    "/familyGroups/{groupId}": { "schema": "FamilyGroup", "description": "Shared family expense group" },
+    "/familyGroups/{groupId}/expenses/{expenseId}": { "schema": "FamilyExpense", "description": "Shared expenses inside a family group" },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Global announcements managed by admins" },
+    "/supportTickets/{ticketId}": { "schema": "SupportTicket", "description": "Support tickets submitted by users" },
+    "/auditLogs/{logId}": { "schema": "AuditLog", "description": "Immutable admin audit trail" }
+  }
+}
